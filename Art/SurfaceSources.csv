@@ -1,0 +1,61 @@
+Input,Reference,Author,License,Channel,Resolution,Bytes,SHA256
+Grass_Base.jpg,https://polyhaven.com/a/withered_grass,Charlotte Baglioni,CC0-1.0,Diffuse,2k,4632786,0cf0fca68cbf4277199a2b9b7b3a8013357e4087247b1367f86d4a53b4fafa7e
+Grass_Normal.jpg,https://polyhaven.com/a/withered_grass,Charlotte Baglioni,CC0-1.0,nor_dx,2k,6200213,ce7acf1b8436562d8edaa06bd79b56c724632a755041c414ce40093303753951
+Grass_Mask.jpg,https://polyhaven.com/a/withered_grass,Charlotte Baglioni,CC0-1.0,arm,2k,4802892,0b4bfb6549a56c48f7239be7f520124b38e7842188b8d1d53b0a376686c40371
+Trail_Base.jpg,https://polyhaven.com/a/stony_dirt_path,eye-candy.xyz,CC0-1.0,Diffuse,2k,4722246,9c35b98628c17382b3a494ae15f17f95410edcaaac2e5922e50e5878f98d4a20
+Trail_Normal.jpg,https://polyhaven.com/a/stony_dirt_path,eye-candy.xyz,CC0-1.0,nor_dx,2k,5851004,8afac071a3c94296eb17b2037716f900f97e40b2679aad4c5603b2a6670b6d9f
+Trail_Mask.jpg,https://polyhaven.com/a/stony_dirt_path,eye-candy.xyz,CC0-1.0,arm,2k,3472069,6b8dcf5c01623d83a0e4902e398367c0cd37193aba4593007d7201606959bd00
+Talus_Base.jpg,https://polyhaven.com/a/gray_rocks,Dimitrios Savva,CC0-1.0,Diffuse,2k,4036501,01de284f33b6c075386aea11f053df4f64cd4a42cb39e6d14d6adcc22d021ffa
+Talus_Normal.jpg,https://polyhaven.com/a/gray_rocks,Dimitrios Savva,CC0-1.0,nor_dx,2k,5045957,8e5bfc52ed79b08992dc03622e917d3ff57e9d36f1bae96e38b131530c42759d
+Talus_Mask.jpg,https://polyhaven.com/a/gray_rocks,Dimitrios Savva,CC0-1.0,arm,2k,3304517,d272d949e55e720c4b91bff46eed8553af1e2402128a121899a758e2116aa1bf
+Lichen_Base.jpg,https://polyhaven.com/a/lichen_rock,Rico Cilliers,CC0-1.0,Diffuse,2k,4010129,f2ec7a10c6cb929653278e00dcfb0e7e07aea178136a37eac7478d2b9cdd5e96
+Lichen_Normal.jpg,https://polyhaven.com/a/lichen_rock,Rico Cilliers,CC0-1.0,nor_dx,2k,4858346,cb48f30c2c49ac99a20d046c30c5da0252f8ef45379947cee05dd8d775209fd5
+Lichen_Mask.jpg,https://polyhaven.com/a/lichen_rock,Rico Cilliers,CC0-1.0,arm,2k,2978561,957b2195e9c9addbec23add8b05315d9e9e5b4ab301c2f1f0595db4f6bca982e
+Stone_Base.jpg,https://polyhaven.com/a/rock_face_04,Dimitrios Savva,CC0-1.0,Diffuse,2k,3929674,297035d0c9c92ae8d8e17952ca527105916e06bb3160adfa4ceaa2689750688d
+Stone_Normal.jpg,https://polyhaven.com/a/rock_face_04,Dimitrios Savva,CC0-1.0,nor_dx,2k,4413589,fd9fcb6c04e6d19755ea0fca58955e638121998a03670011ae06d0f147e1262d
+Stone_Mask.jpg,https://polyhaven.com/a/rock_face_04,Dimitrios Savva,CC0-1.0,arm,2k,2512407,37698fe51b60a59e36a8c8ff7ea679cbb150574d9da602a19985957ae00dab93
+Moss_Base.jpg,https://polyhaven.com/a/mossy_rock,Rob Tuytel,CC0-1.0,Diffuse,2k,4535360,98ecbd1d19953433f5909b79958992b1da2b45addbee772d1d4c27287f368499
+Moss_Normal.jpg,https://polyhaven.com/a/mossy_rock,Rob Tuytel,CC0-1.0,nor_dx,2k,4030316,a4fd275f2d4b55eb9945781e514799a394af48f9f35cb1da7e56f3c91ad84115
+Moss_Mask.jpg,https://polyhaven.com/a/mossy_rock,Rob Tuytel,CC0-1.0,arm,2k,3799947,fa508677559b4848a514a91428917a1545ef16d303fba2931e0c0abbbb32309d
+Pine_Base.jpg,https://polyhaven.com/a/pine_bark,Dimitrios Savva,CC0-1.0,Diffuse,2k,3167561,741f333ab9f8a0996d8a53905b5ac792fab77d7ccb8cac5fbaed8c99b9f6abd5
+Pine_Normal.jpg,https://polyhaven.com/a/pine_bark,Dimitrios Savva,CC0-1.0,nor_dx,2k,4526173,fd470b8c5fb438aecb5af277f9c34e564076ad642a1484175798f833ad8ec970
+Pine_Mask.jpg,https://polyhaven.com/a/pine_bark,Dimitrios Savva,CC0-1.0,arm,2k,3084928,34b678403ce3d069d590c407b2bef54ab5b0da1a55a8a7b64f420861b3986e2b
+Timber_Base.jpg,https://polyhaven.com/a/knotted_pine_bark,Dimitrios Savva,CC0-1.0,Diffuse,1k,835164,e90289609b11ddb4741c8879e2eed96bb31889e238412ba0053ca3b8935be377
+Timber_Normal.jpg,https://polyhaven.com/a/knotted_pine_bark,Dimitrios Savva,CC0-1.0,nor_dx,1k,1390163,bdf8e9425f4eb849a9112ea6949c905e5a12c210afdafc799cf8889eaab39b6b
+Timber_Mask.jpg,https://polyhaven.com/a/knotted_pine_bark,Dimitrios Savva,CC0-1.0,arm,1k,863553,fb43f5d83869fc24bdde49ea623fead064693b07e090e360558b825c8cdbdac2
+Drift_Base.jpg,https://polyhaven.com/a/snow_01,Rob Tuytel,CC0-1.0,Diffuse,1k,356249,bf71d93b7e47fe29bfb6ae11626439535b647da041b979ba5303ce8b0a862d53
+Drift_Normal.jpg,https://polyhaven.com/a/snow_01,Rob Tuytel,CC0-1.0,nor_dx,1k,1401786,908afd22ed5bc5e86b0d8ec60b5347da4dd7ec28213cc068febc858056996367
+Drift_Mask.jpg,https://polyhaven.com/a/snow_01,Rob Tuytel,CC0-1.0,arm,1k,141532,6e25d932538b97dbccf3c6f267588cc59cb749e6845dcde74441a9c58fd615ce
+Shakes_Base.jpg,https://polyhaven.com/a/weathered_brown_planks,Dimitrios Savva and Rico Cilliers,CC0-1.0,Diffuse,2k,911358,070ebc4c56a6729ca73a791f7cd3bab7670eb03bfa9ac0218864a554228bcc30
+Shakes_Normal.jpg,https://polyhaven.com/a/weathered_brown_planks,Dimitrios Savva and Rico Cilliers,CC0-1.0,nor_dx,2k,1031164,0a37a723213cdb4a62f6f15f710724ab815874965641e54004c5c6f924e97f7f
+Shakes_Mask.jpg,https://polyhaven.com/a/weathered_brown_planks,Dimitrios Savva and Rico Cilliers,CC0-1.0,arm,2k,824806,61fbdcbd05b7fd66f11f691833dbca6fe458038e97695cfd4b8a96c4e0425311
+Heartwood_Base.jpg,https://polyhaven.com/a/stained_pine,Dario Barresi and Jenelle van Heerden,CC0-1.0,Diffuse,1k,652040,bab73315eb57f942a98e3201ef7f00515f3a4c5b74bb9aba9c00007a3029e594
+Heartwood_Normal.jpg,https://polyhaven.com/a/stained_pine,Dario Barresi and Jenelle van Heerden,CC0-1.0,nor_dx,1k,411859,5dbd90d152f39b529bcdc33531a3aaedce93d56aeef13fbcd0c8d4507d7f9445
+Heartwood_Mask.jpg,https://polyhaven.com/a/stained_pine,Dario Barresi and Jenelle van Heerden,CC0-1.0,arm,1k,1042023,f9637f70f8ff6aaf88f250132c1bc6d9240c3cd0bbb33d4bf0300a68e1cd3569
+Beam_Base.jpg,https://polyhaven.com/a/rough_wood,Rob Tuytel,CC0-1.0,Diffuse,1k,567074,abc46d8e3163d911220f4ec3a4043b68d2b0c6d750513f80871211acfefb2a98
+Beam_Normal.jpg,https://polyhaven.com/a/rough_wood,Rob Tuytel,CC0-1.0,nor_dx,1k,802591,f917fe96a4d4fd314b2a1bb335ab49cfadca0185c1f5b5f9c75a0ad487c0b033
+Beam_Mask.jpg,https://polyhaven.com/a/rough_wood,Rob Tuytel,CC0-1.0,arm,1k,137749,3d64915bf2898e6068fa4a55f9ffdd3361170265b47e145852eb3ef5e6196560
+Table_Base.jpg,https://polyhaven.com/a/wood_table_worn,Dimitrios Savva and Rico Cilliers,CC0-1.0,Diffuse,1k,761543,092ab3465a6a24b24d092ea86865f332c3bd239b8eb2fd664b70357082031a3f
+Table_Normal.jpg,https://polyhaven.com/a/wood_table_worn,Dimitrios Savva and Rico Cilliers,CC0-1.0,nor_dx,1k,743302,eeb2df00aa0c8153d30c2dd53e35561fd9aa3c4a346fe25600a3ac1ad4c744a0
+Table_Mask.jpg,https://polyhaven.com/a/wood_table_worn,Dimitrios Savva and Rico Cilliers,CC0-1.0,arm,1k,739348,b4f07c36a701bfd8dfe95e1fa836b32ae9dd5c0b4b73346cfdf5e1bacbb98435
+Iron_Base.jpg,https://polyhaven.com/a/rusty_metal_04,Amal Kumar,CC0-1.0,Diffuse,1k,938338,37c6757c5b6b2229f61423c7e5013f970e4dafb48070d35f53ed6d08958ed288
+Iron_Normal.jpg,https://polyhaven.com/a/rusty_metal_04,Amal Kumar,CC0-1.0,nor_dx,1k,894921,f6db58c8394f4c4541f0812f1535d3b956e87cb64a98ed7a0fd5060080c970a8
+Iron_Mask.jpg,https://polyhaven.com/a/rusty_metal_04,Amal Kumar,CC0-1.0,arm,1k,787679,b040e35ed5e885d04b465761782a5d0ebd241175f562821f8fba35a12dccb789
+Steel_Base.jpg,https://polyhaven.com/a/metal_plate_02,Rob Tuytel,CC0-1.0,Diffuse,1k,625917,6e80877d0e9d5973d96298c6091df7ace906b0a6760afc4f3592e4855f3f1d4c
+Steel_Normal.jpg,https://polyhaven.com/a/metal_plate_02,Rob Tuytel,CC0-1.0,nor_dx,1k,183934,51e1f102bd522ca51cab51effe247c3252848a1ae7e4b105c0463f246b73fea9
+Steel_Mask.jpg,https://polyhaven.com/a/metal_plate_02,Rob Tuytel,CC0-1.0,arm,1k,1075839,e099a8385d53f4a515b7e0ce94f85d88657fcac49c23979474f5394b22dd550b
+Hide_Base.jpg,https://polyhaven.com/a/leather_red_02,Rob Tuytel,CC0-1.0,coll1,1k,1002834,8b4f967175754b7224c98cfb3f048105dbf3dd7b265c6954f7729ef0f2691112
+Hide_Normal.jpg,https://polyhaven.com/a/leather_red_02,Rob Tuytel,CC0-1.0,nor_dx,1k,1047511,e9725ddbdcd73fcedd561cf4e5a25355574aab0f9df4b765457649d6c05bcdff
+Hide_Mask.jpg,https://polyhaven.com/a/leather_red_02,Rob Tuytel,CC0-1.0,arm,1k,1016986,8282d57922e067bc9524caadade58baea1cddc2b901a299d7a0aa9398888e123
+Slate_Base.jpg,https://polyhaven.com/a/roof_slates_03,Rob Tuytel,CC0-1.0,Diffuse,1k,654296,ad7caff0fae22a67c2429021129840d3d9247ec4370bafadc2c031e1693fe8a9
+Slate_Normal.jpg,https://polyhaven.com/a/roof_slates_03,Rob Tuytel,CC0-1.0,nor_dx,1k,800331,0e18da64d0894833af97e038da4104858290afd8a15e5362b9fcca4efcb61f50
+Slate_Mask.jpg,https://polyhaven.com/a/roof_slates_03,Rob Tuytel,CC0-1.0,arm,1k,827970,9d9caa14a56f8861fb4ee97f3bcbccf1df7b819fdbe76fa2c2eeae8ff1e1dcd5
+Floor_Base.jpg,https://polyhaven.com/a/wood_floor_worn,Dimitrios Savva,CC0-1.0,Diffuse,1k,629271,db386853009b92b9edd7255b35c9f7b0d4b7de16837a7a9da8422148754bc758
+Floor_Normal.jpg,https://polyhaven.com/a/wood_floor_worn,Dimitrios Savva,CC0-1.0,nor_dx,1k,635420,d617292d143e821f9f6b2d5d11b5986c0e7709a5ac955add83bd09b4f6831016
+Floor_Mask.jpg,https://polyhaven.com/a/wood_floor_worn,Dimitrios Savva,CC0-1.0,arm,1k,671349,8f31ddb74422fa9b11817851e902418cf692e5fb804ee41baaaa3560064649b0
+Granite_Base.jpg,https://polyhaven.com/a/granite_wall,Dimitrios Savva,CC0-1.0,Diffuse,1k,957272,a971fd7ad16322fb8731cfacb593224ceca24dd2eaf77724a5a84a1de50d17f1
+Granite_Normal.jpg,https://polyhaven.com/a/granite_wall,Dimitrios Savva,CC0-1.0,nor_dx,1k,1144207,952850bc74a0ca6190a2e81621903b5bbffe8bff7aecb6ca4a614f3ca33eb81e
+Granite_Mask.jpg,https://polyhaven.com/a/granite_wall,Dimitrios Savva,CC0-1.0,arm,1k,578164,d4663105363a7840ec39fbe3d4fd53a0b02aa1cbdb0e880cacb5e69951a4b5b1
+October_Sky.hdr,https://polyhaven.com/a/qwantani_late_afternoon_puresky,Greg Zaal and Jarod Guest,CC0-1.0,hdri,4k,17745266,d820fa7a84732f69641655dcbea33b01ff78e6a4833ee3ca6f3bc938a0c09bb7
+Front_Sky.hdr,https://polyhaven.com/a/kloofendal_misty_morning_puresky,Greg Zaal,CC0-1.0,hdri,2k,2958072,a59683cd08861fb18d69ee8f3938f50ec81c6feda5381e8b8576f340d5a25bb1
+Twilight_Sky.hdr,https://polyhaven.com/a/qwantani_dusk_1_puresky,Greg Zaal and Jarod Guest,CC0-1.0,hdri,2k,3858804,d28f81e36723852cb5dc15c82611e5be094c2a9bcbf0b279f265647b1cc11e17

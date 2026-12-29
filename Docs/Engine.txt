@@ -1,0 +1,32 @@
+MEDZNÍK    |    Podmienky pre pribalený Unreal Engine
+
+Pred spustením si prečítaj tieto podmienky. Ak ich neprijímaš,
+hru nespúšťaj.
+
+Technológiu Unreal Engine môžeš používať, reprodukovať, zobrazovať
+a verejne predvádzať len ako neoddeliteľnú súčasť tejto hry v objektovom
+kóde a v rozsahu potrebnom na povolené použitie hry. Túto technológiu
+nesmieš začleniť do vlastných produktov, služieb ani iných projektov.
+
+V rozsahu dovolenom platným právom sa v súvislosti s technológiou
+Unreal Engine vylučujú všetky vyhlásenia, záruky, podmienky
+a zodpovednosť. Povinné zákonné práva tým zostávajú zachované.
+Samostatné licencie tretích strán sa tým nemenia.
+
+MEDZNÍK    |    End user terms for the bundled Unreal Engine
+
+Read these terms before launch. If you do not accept them, do not run
+the game.
+
+You may use, reproduce, display and publicly perform the Unreal Engine
+technology solely as an inseparable part of this game in object code,
+to the extent needed for permitted uses of the game. Do not incorporate
+that technology into other products, services or projects.
+
+To the fullest extent permitted by applicable law, all representations,
+warranties, conditions and liabilities related to the Unreal Engine
+technology are expressly disclaimed. Mandatory legal rights and separate
+third-party licences remain unaffected.
+
+Epic Games
+https://www.unrealengine.com/eula/unreal

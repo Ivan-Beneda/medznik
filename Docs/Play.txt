@@ -1,0 +1,119 @@
+MEDZNÍK    |    1.0.0    |    Windows x64
+Ivan Beneda · herné portfólio                            English below
+
+24. október 1978. Sklená dolina
+
+Na červenom pláne už stojí stĺpik 24. Podľa starého náčrtu má byť inde.
+Za plesom vidieť oranžový terč. Potrebuješ dva smery, aby si ho vedel
+zakresliť, a dôvod veriť jednému z dvoch plánov, kým podáš správu.
+
+Začiatok
+
+1. Prečítaj si ENGINE.txt. Rozbaľ celý archív do nového priečinka.
+   Spusti Medznik.exe vedľa tohto súboru. Podpriečinky ponechaj spolu.
+   Hra používa DirectX 12. Ak ho grafika nepodporuje, skús z priečinka
+   s hrou v PowerShelli spustiť .\Medznik.exe -dx11
+   Prípadný chýbajúci balík Visual C++ x64 nájdeš u Microsoftu.
+   https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist
+2. F2 prepína slovenčinu a angličtinu. V Nastaveniach sú pomôcky, pohyb
+   kamery, veľkosť písma, kontrast, zvuk, zobrazenie aj výpočtová záťaž.
+   Pri slabšom výkone skús strednú kvalitu a nižšie rozlíšenie scény.
+3. Zvoľ Nová výprava. Chata má červenú strechu a vchod od jazera. Sleduj
+   vychodenú stopu popri pravej stene. Za dverami hľadaj zelený kufrík.
+4. Na stanovisku A stlač E a postav statív. Priblíž terč kolieskom myši,
+   podrž Shift na jemný pohyb a zapíš smer klávesom E. Potom použi ďalšie
+   stanovisko. V mape skús prepínať medzi náčrtom, plánom a meraniami.
+5. Denník zobrazuje stav úlohy. Pri hľadaní pomôže H. Na cestu si vezmi
+   výstroj, prezri stopy a volaj z poľného telefónu. Dôkazy urýchlia
+   rozhodovanie. Niektoré možnosti závisia aj od toho, čo si našiel v teréne.
+6. Po odovzdaní správy môžeš dolinu znova navštíviť. Zimný premer má iné
+   podmienky i cieľ. Pred začatím novej výpravy počítaj s nahradením
+   súčasného prípadu. Na počítači sa ukladá jediná výprava v dvoch
+   striedajúcich sa revíziách.
+
+Klávesnica a myš
+
+W A S D    pohyb a posun mapy               M    mapa
+Myš        rozhľad a zacielenie             J    denník
+Shift      rýchla chôdza, jemná optika      I    výstroj
+E          použiť, hovoriť, zapísať         T    optika z ruky alebo zložiť
+Koliesko   priblíženie, zmena mierky        F    vrstva mapy alebo filter
+Q          ďalší terč či zápis              N    značka v mape
+L          svetlo po získaní lampy          R    vyrovnať, v mape oddialiť
+H          terénna pomôcka                  Esc  späť alebo prestávka
+
+Na ovládači slúžia páčky na pohyb a rozhľad. A alebo RT potvrdí, B sa
+vráti. View v teréne otvorí mapu. Y zdvihne optiku, RB a X zmenia
+priblíženie. Smerom nahor na krížovom ovládači otvoríš denník. Zvyšné
+skratky nájdeš na štvrtej strane návodu Ako merať.
+
+Hra pracuje bez účtu. Postup a nastavenia sa zapisujú lokálne. Pred
+ukončením sa cez prestávku vráť do hlavnej ponuky. Počas bežnej inštalácie
+vo Windows nájdeš súbory North.sav a South.sav v priečinku
+%LOCALAPPDATA%\Medznik\Saved\Fieldbook. Pred zálohou hru ukonči. Ulož obe
+revízie spolu. Ak sa zobrazí varovanie o zápise, skontroluj voľné miesto
+a prístup do tohto priečinka.
+
+Dolina, ľudia aj vyšetrovanie sú vymyslené. Hernú mapu a prístroj
+nepoužívaj na skutočnú navigáciu. Zdroje sú v priečinku Notices.
+
+────────────────────────────────────────────────────────────────────────────
+
+MEDZNÍK    |    1.0.0    |    Windows x64
+Ivan Beneda · game portfolio
+
+24 October 1978. Sklená valley
+
+The old survey puts post 24 in a different place from the red plan.
+Across the lake the orange signal still stands. You need two bearings
+to plot it on the map and a reason to trust one route over the other.
+
+First steps
+
+1. Read ENGINE.txt and extract the whole archive into a new folder. Run
+   Medznik.exe next to this file, keeping the subfolders together. The game
+   uses DirectX 12. For a DirectX 11 fallback, open PowerShell in the
+   extracted folder and run .\Medznik.exe -dx11
+   If Windows requires Visual C++ x64, see Microsoft's download page.
+   https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist
+2. Press F2 to switch between Slovak and English. Settings include guidance,
+   motion, text size, contrast, game sound, display and performance options.
+   For a lighter load, try medium quality and a lower scene resolution.
+3. Select New expedition. The red-roofed lodge faces the lake. Follow the
+   worn trail along the right wall. Look for a green case inside.
+4. At A, press E to set up. Magnify the signal with the wheel. Hold Shift for
+   small adjustments and press E to log a bearing. Repeat at a second
+   station. Compare your two lines with the sketch and the permit.
+5. Check the journal for a lead. Press H for a field hint. Inspect traces,
+   collect supplies and make calls from the field telephone. The physical
+   evidence you can produce changes your options at the board.
+6. Return to the valley after filing the report to see the consequences.
+   The winter survey changes the weather and the target. Starting a fresh
+   expedition replaces the current case. Two alternating local revisions
+   protect one ongoing expedition.
+
+Keyboard and mouse
+
+W A S D    walk or pan the map              M    map
+Mouse      look and aim                     J    journal
+Shift      run or aim in fine steps         I    equipment
+E          use, speak or record             T    handheld or pack up
+Wheel      magnification or map scale       F    map layer or lens filter
+Q          next target or record            N    map pin
+L          light after finding headlamp     R    level view or reset map
+H          field hint                       Esc  back or pause
+
+On a controller, move and look with the sticks. Use A or RT to confirm
+and B to back out. View opens the map in the field. Y raises the optics.
+RB and X zoom in and out. D-pad up opens the journal. Page four of the
+Survey handbook shows the other contextual controls.
+
+No account is needed. Progress and preferences stay on this computer.
+Return to the title through the pause screen before quitting. A normal
+Windows installation stores North.sav and South.sav in
+%LOCALAPPDATA%\Medznik\Saved\Fieldbook. Quit the game before backing up
+both files together. If a save warning appears, check free space and write
+access to that directory.
+
+The valley, people and investigation are fictional. The map and instrument
+are for this game only. See Notices for sources and attribution.

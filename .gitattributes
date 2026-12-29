@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.uasset binary
+*.umap binary
+*.raw binary
+*.wav binary
+*.bmp binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.woff2 binary
+*.ttf binary
+*.otf binary

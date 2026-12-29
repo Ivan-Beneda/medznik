@@ -1,0 +1,54 @@
+MEDZNÍK    |    1.0.0    |    29. 12. 2026
+
+Slovenčina
+
+Hra je súčasťou portfólia Ivana Benedu. Pri príprave príbehu, programu,
+modelov, hernej grafiky, textov, nástrojov a testov pomáhal OpenAI Codex.
+Štyri pôvodné zvukové prostredia vznikli cez OpenAI Sound. Ďalšie zvuky
+vytvára hra z pohybu, zásahov do mechanizmov a diania v doline.
+Postavy, mapa prípadu, stavby aj udalosti sú vymyslené.
+
+Reliéf využíva upravený výrez DMR 5.0 © ÚGKK SR, CC BY 4.0. Vychádza
+z prevzorkovaného prehľadu vytvoreného pre projekt Kóta. Pre hru bola
+zmenená mierka aj tvar. Pribudli brehy, chodníky, žľaby, povrchové
+nerovnosti, vzdialené vrcholy a ďalšie zmeny. Herná mapa, tlačoviny,
+výšky ani smerové údaje neslúžia na skutočnú navigáciu.
+
+English
+
+This game is part of Ivan Beneda’s portfolio. OpenAI Codex assisted
+with story, software, models, visual design, writing, tools and testing.
+OpenAI Sound generated four original ambience beds. Further sounds are
+synthesised as the player moves, operates equipment and explores the valley.
+The characters, survey case, buildings and events are fictional.
+
+The relief uses a modified extract of DMR 5.0 © ÚGKK SR, CC BY 4.0,
+derived from a resampled overview made for Kóta. The game changes both
+scale and shape. Edits include the shoreline, trails, gullies, small-scale
+surface features and distant summits. No part of the survey map, printed
+material, bearings or height data is suitable for real navigation.
+
+Zdroj reliéfu a licencia / Terrain source and licence
+https://www.skgeodesy.sk/geoportal/inspire/udaje-stiahnutie/
+https://creativecommons.org/licenses/by/4.0/
+
+Materiály / Surface materials
+Poly Haven, CC0 1.0
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+Charlotte Baglioni, eye-candy.xyz, Dimitrios Savva, Rico Cilliers,
+Rob Tuytel, Dario Barresi, Jenelle van Heerden, Amal Kumar, Greg Zaal,
+Jarod Guest. SurfaceSources.csv lists the credited source pages,
+channels, resolutions and checksums for the imported surface maps.
+
+Písmo / Type
+Fira Sans Condensed, Fira Mono, PT Serif, Caveat · SIL Open Font License 1.1
+See Type/Sources.csv and Type/*-OFL.txt.
+
+Engine
+MEDZNÍK uses Unreal® Engine. Unreal® is a trademark or registered
+trademark of Epic Games, Inc. in the United States of America and elsewhere.
+Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved.
+
+Runtime/Sources.txt lists additional components and notice sources.
+See ENGINE.txt for terms applicable to the bundled technology.

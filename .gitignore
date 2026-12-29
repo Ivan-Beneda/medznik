@@ -1,0 +1,17 @@
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+.vs/
+.vscode/
+*.VC.db
+*.sln
+*.suo
+*.pdb
+*.log
+*.obj
+*.zip
+*.exe
+*.user
+__pycache__/
+node_modules/
