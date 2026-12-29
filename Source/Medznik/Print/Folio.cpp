@@ -314,8 +314,84 @@ void FPressroom::Footer(float X,float Y,float Span,const FString& TitleText)
     Word(Mono,Em(19),X+Span,Y,Blue,Pad?L(TEXT("SK"),TEXT("EN")):L(TEXT("F2  EN"),TEXT("F2  SK")),Right);
     Hit(X+Span-126,Y-28,126,39,Action::Language);
 }
+void FPressroom::StorageWarning()
+{
+    using Problem=basin::book::Issue;
+    EN=Session.bWarningEnglish;
+    const bool Leaving=Session.bConfirmDiscard;
+    const bool Opening=Session.bOpeningBook;
+    const float X=CX-465,Y=CY-253,Span=820;
+    Rect(0,0,W,H,Thin(Black,.76f));
+    Image(TEXT("Fiber_Ink"),X+26,Y-5,930,507,Dye(0xc3b593),-3.1f);
+    Leaf(X,Y,930,506);
+    Cap(X+55,Y+64,Red,L(TEXT("Kontrola zápisníka"),TEXT("Journal check")),Span-260);
+    Word(Mono,Em(22),X+875,Y+64,Blue,(Pad?FString(TEXT("View  ")):FString(TEXT("F2  ")))+
+        L(TEXT("English"),TEXT("Slovenčina")),Right,251);
+    Hit(X+620,Y+30,259,55,Action::Language);
+    Accent(X+55,Y+91,Span,Ink);
+    const auto Heading=Leaving?Opening?L(TEXT("Zavrieť hru?"),TEXT("Quit the game?")):
+        L(TEXT("Odísť bez potvrdenia zápisu?"),TEXT("Quit without verifying the save?")):
+        Opening?L(TEXT("Zápisník sa nedá otvoriť"),TEXT("The journal cannot be opened")):
+        L(TEXT("Zápis sa nepodarilo overiť"),TEXT("Could not verify the save"));
+    Word(Strong,Em(40),X+55,Y+166,Ink,Heading,Left,Span);
+    const auto Detail=[&]()
+    {
+        if (Leaving) return Opening?
+            L(TEXT("Uložené pozície ostanú bez zmeny."),TEXT("Saved expeditions will remain untouched.")):
+            L(TEXT("Môžeš prísť o zmeny od posledného overeného zápisu. Tlačidlom späť sa vrátiš ku kontrole."),
+              TEXT("Changes since the last verified save may be lost. Go back to retry the check."));
+        switch (Session.BookIssue)
+        {
+            case Problem::InUse:return L(
+                TEXT("Tento zápisník už používa iná spustená hra. Najprv ju riadne zatvor a potom to skús znova."),
+                TEXT("Another game is using this journal. Close that game normally, then try again here."));
+            case Problem::Changed:return L(
+                TEXT("Súbory sa zmenili alebo nepatria k sebe. Hra ich nebude prepisovať. Skontroluj obe stránky zápisníka."),
+                TEXT("The files changed or no longer match. The game will not overwrite them. Check both journal pages."));
+            case Problem::Unknown:return L(
+                TEXT("Formát súborov nie je známy alebo chýba platná stránka. Skontroluj verziu hry a oba súbory."),
+                TEXT("The format is unfamiliar or a valid page is missing. Check the game version and both files."));
+            case Problem::Invalid:return L(
+                TEXT("Stav výpravy neprešiel kontrolou. Hra neuloží neplatné údaje. Skontroluj súbory hry."),
+                TEXT("The expedition failed validation. No invalid entry will be saved. Check the game files."));
+            default:return L(
+                TEXT("Skontroluj voľné miesto a prístup k uloženým pozíciám. Kým sa zápis nepotvrdí, nevypínaj počítač."),
+                TEXT("Check free space and access to the save folder. Keep the computer on until the save is verified."));
+        }
+    };
+    Lines(Body,Em(29),X+55,Y+203,Span,154,Ink,Detail());
+    Stroke(X+55,Y+376,X+875,Y+376,Thin(Ink,.6f));
+    Hint(X+55,Y+440,TEXT("E"),Leaving?
+        L(TEXT("Ukončiť hru"),TEXT("Quit game")):L(TEXT("Skúsiť znova"),TEXT("Retry")),Ink,381,true);
+    Hint(X+481,Y+440,TEXT("ESC"),Leaving?
+        L(TEXT("Späť"),TEXT("Go back")):L(TEXT("Zavrieť hru…"),TEXT("Quit game…")),Ink,390,true);
+    Hit(X+51,Y+394,384,73,Action::Use);
+    Hit(X+477,Y+394,404,73,Action::Back);
+}
+
+void FPressroom::Writing()
+{
+    const double Now=FPlatformTime::Seconds();
+    const bool Active=Session.WritingSince!=0.;
+    if (!Active && Session.CheckedUntil<=Now) return;
+    const float Fade=Active || O.reduced?1.f:FMath::Min(1.f,float(Session.CheckedUntil-Now)*5.5f);
+    // The open ring closes with a tick only after flush, close and readback.
+    const float X=W-32,Y=31;
+    Glow(X,Y,111,113,.93f*Fade);
+    const auto Pen=Thin(Active?Signal:Light,Fade);
+    Tick(X,Y,28,Pen,!Active);
+    if (!Active) return;
+    Stroke(X-5,Y+5,X+6,Y-6,Pen,3.8f);
+    Stroke(X-6,Y+7,X-3,Y+6,Pen,1.3f);
+    if (Now-Session.WritingSince<.20) return;
+    Glow(CX,26,817,100,.98f);
+    Word(Heavy,Em(23),CX,34,Signal,
+        L(TEXT("Zapisujem. Nevypínaj počítač."),TEXT("Saving. Keep the computer on.")),Centre,708,0,true);
+}
+
 void FPressroom::Run()
 {
+    if (Session.BookBlocked()) { StorageWarning(); return; }
     switch (G.page)
     {
         case Sheet::Title:case Sheet::Pause:Title();break;
@@ -340,6 +416,7 @@ void FPressroom::Run()
         default:break;
     }
     if (G.notice!=basin::Alert::None) Notice();
+    Writing();
 }
 }
 

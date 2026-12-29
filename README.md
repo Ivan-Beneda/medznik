@@ -6,14 +6,16 @@
 
 *24. október 1978, Sklená dolina.* Podľa starého náčrtu má byť medzník číslo 24 pod skalou. Červený plán ho kladie bližšie k prameňu. Kým dolinu uzavrie sneh, musíš odovzdať správu o poslednom úseku lanovky. Od tvojho merania závisí aj to, kadiaľ pôjdu zimné zásoby.
 
+**Vo verzii 1.0.1** môžeš pokračovať v rozohranej výprave z 1.0.0. Krúžok vpravo hore ukazuje prebiehajúci zápis. Začiarknutie sa objaví až po jeho overení. Pri probléme môžeš zápis zopakovať. [Ako hra chráni pozíciu](Docs/Saves.md)
+
 ## Prvých päť minút
 
-1. V sekcii Releases nájdi `Medznik-1.0.0-Windows-x64.zip`. Rozbaľ celý archív do nového priečinka, prečítaj si `ENGINE.txt` a spusti `Medznik.exe`. Hra je bez účtu. Postup a nastavenia ukladá lokálne.
+1. V sekcii Releases nájdi `Medznik-1.0.1-Windows-x64.zip`. Rozbaľ celý archív do nového priečinka, prečítaj si `ENGINE.txt` a spusti `Medznik.exe`. Hra je bez účtu. Postup a nastavenia ukladá lokálne.
 2. Choď k chate s červenou strechou. Dvere sú od plesa. Zober zelený kufrík, prezri podlahu pri dverách a zavolaj do archívu.
 3. Na stanovisku A stlač **E** a postav statív. V ďalekohľade priblíž oranžový terč. Zameraj jeho stred a zapíš smer.
 4. Odmeraj ten istý terč aj z iného stanoviska. V mape **M** sa smery pretnú. Klávesom **F** porovnaj plány. V zápisníku **J** nájdeš ďalší krok.
 
-[Ovládanie a nastavenia](Docs/Play.txt) · [Vývoj a zdroje](Docs/FieldNotes.md) · [Overenie vydania](Docs/Tests.md) · [Čas ukladania](Docs/Checkpoint.md)
+[Ovládanie a nastavenia](Docs/Play.txt) · [Vývoj a zdroje](Docs/FieldNotes.md) · [Overenie vydania](Docs/Tests.md) · [Prvé meranie v 1.0.0](Docs/Checkpoint.md) · [Štart, návrat do menu a ukončenie](Docs/Pipeline.md)
 
 | Zámer v optike | Priesečník v mape |
 | --- | --- |
@@ -37,6 +39,8 @@ There are three stations, four survey targets, four people to question, an equip
 
 ![Winter survey, looking at the trail and snow on the lodge roof](Docs/Plates/winter.en.webp)
 
+**Version 1.0.1** accepts existing expeditions from 1.0.0. An open ring marks work in progress. A tick confirms that the saved page has been read back. If a check fails, you can retry in the game. [Saving and recovery](Docs/Saves.md)
+
 ### For developers
 
 The Windows game runs locally. The repository includes prepared assets, original modelling and graphics tools, an editor-only import commandlet, standalone C++ tests and an input-driven replay harness for the packaged build.
@@ -48,14 +52,16 @@ The Windows game runs locally. The repository includes prepared assets, original
 | [Field journal](Source/Medznik/Print/Fieldbook.cpp) | Paper layout, actual case state and language handling |
 | [Build](Docs/Build.md) | Windows toolchain, prepared assets, optional Blender and print workshop |
 | [Release tests](Docs/Tests.md) | Replays from the extracted game, input coverage, recovery and capture |
+| [Release comparison](Docs/Saves.md) | Checkpoint recovery and paired measurements for 1.0.0 and 1.0.1 |
+| [Graphics pipeline](Docs/Pipeline.md) | First use, pause, resume and shutdown in a separate diagnostic comparison |
 | [Frame pacing](Docs/Timing.md) | Two matched 30 fps runs and their limitations |
 | [Timing a checkpoint](Docs/Checkpoint.md) | Six additional runs, an instrumented copy and a long interval with no file write |
 | [Design sources](Docs/FieldNotes.md) | Topography, instrument, light, animation, controls and sound |
 
-**Release checksum** · `Medznik-1.0.0-Windows-x64.zip` · 457,850,304 bytes
+**Release checksum** · `Medznik-1.0.1-Windows-x64.zip` · 457,866,636 bytes
 
 ```text
-5f383be2847a7824b3ac5933fc1e9ff42dfd0b49af1429ff900f3ca7849be7a0
+f6e5269814ddb2da6cb8745f120e2dc398598488225b3ae8f185764e8194e241
 ```
 
 ### Credits

@@ -1,91 +1,169 @@
 #include "Fieldwork.h"
+#include "FieldShelf.h"
+#include "Async/Async.h"
 #include "HAL/FileManager.h"
-#include "HAL/PlatformFileManager.h"
-#include "GenericPlatform/GenericPlatformFile.h"
-#include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 
 namespace
 {
-FString FieldPath(uint64 Number)
+struct FPageDispatch
 {
-    return FPaths::ProjectSavedDir()/TEXT("Fieldbook")/((Number&1) ? TEXT("South.sav") : TEXT("North.sav"));
+    // Own the queue for the lifetime of the journal. Shutdown does not
+    // depend on a global pool accepting new work or a game-thread callback.
+    TUniquePtr<FQueuedThreadPool> Thread;
+    TFuture<basin::book::Answer> Pending;
+    basin::book::Answer Immediate;
+    FPageDispatch()
+    {
+        if (FPlatformProcess::SupportsMultithreading())
+        {
+            Thread.Reset(FQueuedThreadPool::Allocate());
+            if (Thread && !Thread->Create(1,256*1024,TPri_Normal,TEXT("SurveyJournal")))
+                Thread.Reset();
+        }
+    }
+
+    static basin::book::Answer run(const basin::book::Ticket& Job)
+    {
+        return basin::book::commit(Job);
+    }
+    void start(basin::book::Ticket Job)
+    {
+        if (!Thread) { Immediate=run(Job); return; }
+        Pending=AsyncPool(*Thread,[Copy=MoveTemp(Job)]()
+        {
+            return run(Copy);
+        });
+    }
+    bool ready() const { return !Thread || Pending.IsReady(); }
+    basin::book::Answer finish() { return Thread?Pending.Get():Immediate; }
+};
 }
-bool ReadPage(const FString& Path,TArray<uint8>& Data)
+
+struct FFieldWriter
 {
-    const int64 Size=IFileManager::Get().FileSize(*Path);
-    if (Size<1 || Size>256) return false;
-    return FFileHelper::LoadFileToArray(Data,*Path) && Data.Num()==Size;
-}
+    // Destruction is in reverse order. The lease outlives the final write.
+    basin::book::Lease Access;
+    basin::book::Journal<FPageDispatch> Line;
+};
+
+void FFieldwork::BookFailure(basin::book::Issue Problem)
+{
+    if (!BookBlocked()) bWarningEnglish=Game.options.english;
+    BookIssue=Problem;
+    bConfirmDiscard=false;
+    WritingSince=CheckedUntil=0;
+    Targets.Reset();
+    Release();
+    if (bOffscreen) bProofError=true;
 }
 
 void FFieldwork::ReadBook()
 {
+    using Problem=basin::book::Issue;
+    bOpeningBook=true;
     bRecovered=false;
-    for (uint64 I=0;I<2;++I)
+    if (!bReady) { BookFailure(Problem::Invalid); return; }
+    FString Folder=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Fieldbook"));
+    FPaths::MakePlatformFilename(Folder);
+    if (!IFileManager::Get().MakeDirectory(*Folder,true)) { BookFailure(Problem::Storage); return; }
+    auto Opened=MakeShared<FFieldWriter>();
+    auto Result=Opened->Access.acquire(*Folder);
+    basin::book::Pair Rows;
+    if (Result==Problem::Clear) Result=basin::book::inspect(Opened->Access.names(),Rows);
+    if (Result==Problem::Clear) Result=Opened->Line.open(Opened->Access.names(),Rows,Terrain,Game.paths());
+    if (Result!=Problem::Clear)
     {
-        const auto Path=FieldPath(I);
-        TArray<uint8> Bytes;
-        if (!ReadPage(Path,Bytes)) continue;
-        if (Saved.read({Bytes.GetData(),std::size_t(Bytes.Num())},Terrain,Game.paths()))
-        {
-            Game.field=Saved.record;
-            Game.options=Saved.preferences;
-            bRecovered=Game.field.active;
-        }
+        BookFailure(Result);
+        return;
     }
+    Writer=Opened;
+    Saved=Writer->Line.confirmed();
+    if (Saved.generation)
+    {
+        Game.field=Saved.record;
+        Game.options=Saved.preferences;
+        bRecovered=Game.field.active;
+    }
+    BookIssue=Problem::Clear;
+    bOpeningBook=false;
 }
 
-bool FFieldwork::SaveBook(bool bForce)
+bool FFieldwork::SaveBook(bool bForce,bool bBarrier)
 {
-    if (!bReady) return false;
-    const auto Revision=Game.changes();
-    if (Revision==Stored && !bForce) return true;
-    basin::Diary Candidate{Game.options,Game.field,Saved.generation+1};
-    const auto Block=Candidate.encode();
-    const auto File=FieldPath(Candidate.generation);
-    const auto Folder=FPaths::GetPath(File);
-    basin::Diary Checkpoint;
-    auto Failed=[&]()
+    if (!bReady || !Writer || BookBlocked()) return false;
+    auto& Queue=Writer->Line;
+    const auto Before=Saved.generation;
+    const bool Accepted=Queue.submit(Game,Terrain,bForce,bBarrier);
+    if (Before!=Queue.confirmed().generation)
     {
-        Game.raise(basin::Alert::Unsaved,6);
-        Stored=Revision;
-        bProofError=true;
+        Saved=Queue.confirmed();
+        CheckedUntil=FPlatformTime::Seconds()+.64;
+    }
+    if (!Accepted)
+    {
+        BookFailure(Queue.issue());
         return false;
-    };
-    if (!IFileManager::Get().MakeDirectory(*Folder,true)) return Failed();
-    if (FPaths::FileExists(File))
-    {
-        TArray<uint8> Existing;
-        const int64 Size=IFileManager::Get().FileSize(*File);
-        if (Size!=0 && !ReadPage(File,Existing)) return Failed();
-        basin::Diary Previous;
-        if (Existing.Num()>=7 && FMemory::Memcmp(Existing.GetData(),"MEDZNIK",7)==0)
-        {
-            if (Previous.read({Existing.GetData(),std::size_t(Existing.Num())},Terrain,Game.paths()) &&
-                Previous.generation>Saved.generation) return Failed();
-        }
-        else
-        {
-            // A power loss can leave a zero-length or fully zero-filled target.
-            // Recover only if the other slot still holds our exact valid revision.
-            if (!Saved.generation || (Size!=0 && Size!=int64(Block.size()))) return Failed();
-            for (const uint8 Byte:Existing) if (Byte) return Failed();
-            TArray<uint8> Other;
-            if (!ReadPage(FieldPath(Saved.generation),Other) ||
-                !Previous.read({Other.GetData(),std::size_t(Other.Num())},Terrain,Game.paths()) ||
-                Previous.generation!=Saved.generation) return Failed();
-        }
     }
-    if (!Checkpoint.read({Block.data(),Block.size()},Terrain,Game.paths())) return Failed();
-    {
-        TUniquePtr<IFileHandle> Out(FPlatformFileManager::Get().GetPlatformFile().OpenWrite(*File));
-        if (!Out || !Out->Write(Block.data(),int64(Block.size())) || !Out->Flush(true)) return Failed();
-    }
-    TArray<uint8> Verification;
-    if (!ReadPage(File,Verification) || Verification.Num()!=int32(Block.size()) ||
-        FMemory::Memcmp(Block.data(),Verification.GetData(),Block.size())!=0) return Failed();
-    Stored=Revision;
-    Saved=Checkpoint;
+    if (!Queue.pending()) WritingSince=0;
+    else if (!WritingSince) WritingSince=FPlatformTime::Seconds();
     return true;
+}
+
+void FFieldwork::BookKey(const FKey& Key)
+{
+    using A=basin::Act;
+    bControllerHints=Key.IsGamepadKey();
+    A Choice=A::Point;
+    if (Key==EKeys::LeftMouseButton)
+    {
+        if (const auto* Hit=UnderPointer()) Choice=Hit->Action;
+    }
+    else if (Key==EKeys::E || Key==EKeys::Enter || Key==EKeys::Gamepad_FaceButton_Bottom) Choice=A::Use;
+    else if (Key==EKeys::Escape || Key==EKeys::RightMouseButton || Key==EKeys::Gamepad_FaceButton_Right) Choice=A::Back;
+    else if (Key==EKeys::F2 || Key==EKeys::Gamepad_Special_Left) Choice=A::Language;
+    if (Choice==A::Language) { bWarningEnglish=!bWarningEnglish; return; }
+    if (Choice==A::Back)
+    {
+        bConfirmDiscard=!bConfirmDiscard;
+        Targets.Reset();
+        return;
+    }
+    if (Choice!=A::Use) return;
+    Release();
+    Targets.Reset();
+    if (bConfirmDiscard)
+    {
+        bQuit=true;
+        FadeSound();
+        return;
+    }
+    if (bOpeningBook)
+    {
+        ReadBook();
+        if (!BookBlocked()) Game.title();
+        return;
+    }
+    if (!Writer) return;
+    auto& Line=Writer->Line;
+    if (!Line.retry()) { BookFailure(Line.issue()); return; }
+    BookIssue=basin::book::Issue::Clear;
+    // The failed tick may have changed another setting before discovering a
+    // prior write failure. Capture it only after the older batch is verified.
+    SaveBook(false,true);
+}
+
+void FFieldwork::CloseBook()
+{
+    if (!Writer) return;
+    // The game menu drains on its normal exit path. EndPlay is also called
+    // by an orderly external window close, possibly between input and Tick.
+    if (!bProofDone && !bQuit)
+    {
+        if (BookIssue==basin::book::Issue::Storage && Writer->Line.retry())
+            BookIssue=basin::book::Issue::Clear;
+        if (!BookBlocked()) SaveBook(Game.field.active,true);
+    }
+    Writer->Line.pump(true);
+    Writer.Reset();
 }

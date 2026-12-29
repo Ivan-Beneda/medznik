@@ -1,4 +1,4 @@
-MEDZNÍK    |    1.0.0    |    Windows x64
+MEDZNÍK    |    1.0.1    |    Windows x64
 Ivan Beneda · herné portfólio                            English below
 
 24. október 1978. Sklená dolina
@@ -47,19 +47,31 @@ vráti. View v teréne otvorí mapu. Y zdvihne optiku, RB a X zmenia
 priblíženie. Smerom nahor na krížovom ovládači otvoríš denník. Zvyšné
 skratky nájdeš na štvrtej strane návodu Ako merať.
 
-Hra pracuje bez účtu. Postup a nastavenia sa zapisujú lokálne. Pred
-ukončením sa cez prestávku vráť do hlavnej ponuky. Počas bežnej inštalácie
-vo Windows nájdeš súbory North.sav a South.sav v priečinku
-%LOCALAPPDATA%\Medznik\Saved\Fieldbook. Pred zálohou hru ukonči. Ulož obe
-revízie spolu. Ak sa zobrazí varovanie o zápise, skontroluj voľné miesto
-a prístup do tohto priečinka.
+Ukladanie a návrat
+
+Otvorený krúžok vpravo hore znamená, že zápis prebieha. Až značka
+začiarknutia potvrdí, že hra údaje zapísala a znovu prečítala. Pri dlhšom
+zápise môže ďalšia zmena chvíľu počkať. Cez prestávku sa vráť do hlavnej
+ponuky a hru ukonči tam. Pri násilnom ukončení alebo výpadku elektriny
+môžeš prísť o zmeny od posledného overeného zápisu.
+
+Hra pracuje bez účtu. Vo Windows nájdeš obvykle obe miestne revízie
+North.sav a South.sav v %LOCALAPPDATA%\Medznik\Saved\Fieldbook. Pred
+zálohou hru ukonči a odlož obe spolu. Pozície z 1.0.0 fungujú aj tu.
+Nespúšťaj obe verzie nad rovnakou výpravou súčasne.
+
+Ak sa zápis nepodarí, skontroluj voľné miesto, oprávnenie na zápis
+a či nebeží ďalšia kópia hry. E alebo A zopakuje kontrolu. Pri voľbe
+odchodu sa hra opýta na potvrdenie. Ak obe stránky chýbajú, môžeš začať
+novú výpravu. Ak existujú iba nečitateľné údaje, hra ich sama nenahradí.
+Uschovaj ich a over, či máš zálohu z rovnakej verzie.
 
 Dolina, ľudia aj vyšetrovanie sú vymyslené. Hernú mapu a prístroj
 nepoužívaj na skutočnú navigáciu. Zdroje sú v priečinku Notices.
 
 ────────────────────────────────────────────────────────────────────────────
 
-MEDZNÍK    |    1.0.0    |    Windows x64
+MEDZNÍK    |    1.0.1    |    Windows x64
 Ivan Beneda · game portfolio
 
 24 October 1978. Sklená valley
@@ -108,12 +120,25 @@ and B to back out. View opens the map in the field. Y raises the optics.
 RB and X zoom in and out. D-pad up opens the journal. Page four of the
 Survey handbook shows the other contextual controls.
 
+Saving and returning
+
+An open ring in the top right means a save is in progress. The check mark
+appears only after the game has written and reread the page. A rapid
+second change may have to wait for slow storage. Return to the title
+through the pause screen and quit there. Forcing the process to close or
+cutting power can lose changes since the last confirmed save.
+
 No account is needed. Progress and preferences stay on this computer.
-Return to the title through the pause screen before quitting. A normal
-Windows installation stores North.sav and South.sav in
-%LOCALAPPDATA%\Medznik\Saved\Fieldbook. Quit the game before backing up
-both files together. If a save warning appears, check free space and write
-access to that directory.
+A normal Windows installation stores North.sav and South.sav in
+%LOCALAPPDATA%\Medznik\Saved\Fieldbook. Quit before backing up both files
+together. You can continue a 1.0.0 save here. Avoid running two versions
+on the same expedition at the same time.
+
+If a warning appears, check free space, write access and whether another
+copy is running. Press E or A to retry. Choosing to quit requires a second
+confirmation. If both pages are absent, you can start a fresh expedition.
+If the only files present are unreadable, the game leaves them untouched.
+Keep those files and check for a backup from the same game version.
 
 The valley, people and investigation are fictional. The map and instrument
 are for this game only. See Notices for sources and attribution.

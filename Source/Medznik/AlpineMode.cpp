@@ -136,7 +136,7 @@ void FFieldwork::Close()
     if (!Scout.IsEmpty()) return;
 #endif
     if (!bQuit) FadeSound();
-    if (!bProofDone && Game.field.active) SaveBook(true);
+    CloseBook();
 }
 
 void FFieldwork::Tick(float Delta)
@@ -152,11 +152,10 @@ void FFieldwork::Tick(float Delta)
         return;
     }
     if (Exercise) TrialStep();
-    else Update(Delta);
-    if (Game.quit && !bQuit)
+    else if (!BookBlocked()) Update(Delta);
+    if (Game.quit && !bQuit && !BookBlocked() && SaveBook(true))
     {
         bQuit=true;
-        SaveBook(true);
         FadeSound();
     }
     RenderWorld(bMovie ? 1.f/30.f : Delta);

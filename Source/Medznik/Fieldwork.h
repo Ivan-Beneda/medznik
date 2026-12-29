@@ -1,10 +1,11 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "World/Diary.h"
+#include "FieldPages.h"
 #include "World/Flurry.h"
 #include "World/Rehearsal.h"
 
+struct FFieldWriter;
 class ASurveyor;
 class AFieldController;
 class AFieldNotes;
@@ -41,7 +42,14 @@ class FFieldwork
     bool bScriptEvent=false;
     bool bFine=false;
     bool bQuit=false;
-    uint32 Stored=0;
+    TSharedPtr<FFieldWriter> Writer;
+    basin::book::Issue BookIssue=basin::book::Issue::Clear;
+    bool bConfirmDiscard=false,bWarningEnglish=false,bOpeningBook=false;
+    double WritingSince=0,CheckedUntil=0;
+    bool BookBlocked() const { return BookIssue!=basin::book::Issue::Clear; }
+    void BookFailure(basin::book::Issue Problem);
+    void BookKey(const FKey& Key);
+    void CloseBook();
     int32 ShotCount=0,Settle=0;
     FString TrialFolder,PendingShot;
     int32 MotionCount=0;
@@ -71,7 +79,7 @@ class FFieldwork
     void Cursor();
     void ApplyPreferences();
     void ReadBook();
-    bool SaveBook(bool bForce=false);
+    bool SaveBook(bool bForce=false,bool bBarrier=false);
     UFieldWave* Wave=nullptr;
     UAudioComponent* Receiver=nullptr;
     bool bRecording=false;

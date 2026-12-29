@@ -102,7 +102,7 @@ void FPressroom::Settings()
          Pad?L(TEXT("LB s teodolitom. Jemný režim uľahčí presný odpočet."),TEXT("LB with the instrument. Fine mode makes small corrections easier.")):
          L(TEXT("Shift s teodolitom. Jemný režim uľahčí presný odpočet."),TEXT("Shift with the instrument. Fine mode makes small corrections easier."))},
         {L(TEXT("Návrat"),TEXT("Return")),
-         L(TEXT("Zmeny zostávajú uložené v tomto počítači."),TEXT("Settings are saved locally on this computer."))}
+         L(TEXT("Zápis na disk potvrdí značka vpravo hore. Počas zápisu nevypínaj počítač."),TEXT("The top-right tick confirms a local save. Keep the computer on while saving."))}
     };
     static_assert(int(UE_ARRAY_COUNT(Options))==basin::Preferences::Rows);
     for (int I=0;I<18;++I)

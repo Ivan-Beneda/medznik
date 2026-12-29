@@ -110,6 +110,8 @@ def portable(engine,project,output):
     for suffix in ('.exe','.pdb'):
         file=STEM+suffix
         link=once(link,project/'Binaries/Win64'/file,output/file)
+    if '/CGTHREADS:' not in link.upper():link+='\n/CGTHREADS:2\n'
+    if '/IMPLIB:' not in link.upper():link+='/IMPLIB:"'+(output/(STEM+'.lib')).as_posix()+'"\n'
     game=output/(STEM+'.exe')
     execute(linker,source,link,game)
     with game.open('rb') as binary:

@@ -1,4 +1,4 @@
-# Windows build · MEDZNÍK 1.0.0
+# Windows build · MEDZNÍK 1.0.1
 
 ## Rýchly štart
 
@@ -25,7 +25,7 @@ if ($LASTEXITCODE) { throw 'Check the prepared assets' }
 python -I -B .\Tests\ReleaseCheck.py $Root
 if ($LASTEXITCODE) { throw 'Review the source tree before building' }
 & $Build MedznikEditor Win64 Development "-Project=$Project" -WaitMutex `
-    -NoHotReloadFromIDE -MaxParallelActions=3 -NoUBA "-Log=$Out/Editor.log"
+    -NoHotReloadFromIDE -MaxParallelActions=2 -NoUBA "-Log=$Out/Editor.log"
 if ($LASTEXITCODE) { throw 'Build failed' }
 ```
 
@@ -33,16 +33,16 @@ The project opens the engine's Entry map. `AlpineMode` constructs the valley at 
 
 ## 2. Cook and archive
 
-The engine builds DirectX 12 / SM6 and DirectX 11 / SM5 variants. The extra UAT arguments bound compiler concurrency, shader work and IoStore reads. During development a higher fan-out failed in the packaging stage. The command below uses the limits that completed the release. Captured local paths, private build logs, debug symbols and generated manifests stay in the working copy.
+The engine builds DirectX 12 / SM6 and DirectX 11 / SM5 variants. The 1.0.1 project leaves component precaching enabled and requests global shader variants on first use. Check `r.PSOPrecache.GlobalShaders=0` in the extracted project configuration along with `ProjectVersion=1.0.1`. The extra UAT arguments bound compiler concurrency, shader work and IoStore reads. During development a higher fan-out failed in the packaging stage. The command below uses the limits that completed the release. Captured local paths, private build logs, debug symbols and generated manifests stay in the working copy.
 
 ```powershell
 $Archive = Join-Path $Out 'Archive'
 & $UAT -WaitForUATMutex BuildCookRun "-project=$Project" -noP4 -platform=Win64 `
     -clientconfig=Shipping -build -cook -map=/Engine/Maps/Entry -stage -pak -iostore -compressed `
     -archive "-archivedirectory=$Archive" -unattended -NoCompileEditor -utf8output -nocompileuat `
-    '-AdditionalPakOptions="-CoreLimit=4"' '-AdditionalIoStoreOptions="-CoreLimit=4 -MaxConcurrentSourceReads=2"' -nodebuginfo -NoAnalytics -NoEditorTelemetry -NoCrashReports `
-    '-UbtArgs="-MaxParallelActions=3 -NoUBA"' `
-    '-AdditionalCookerOptions="-CoreLimit=5 -NumShaderCompileWorkers=3 -NoSplash -Unattended -NoSound -NoAnalytics -NoEditorTelemetry -NoCrashReports -ini:EditorSettings:[/Script/UnrealEd.CrashReportsPrivacySettings]:bSendUnattendedBugReports=False,[/Script/UnrealEd.AnalyticsPrivacySettings]:bSendUsageData=False -ini:EditorPerProjectUserSettings:[/Script/ModelContextProtocol.ModelContextProtocolSettings]:bAutoStartServer=False"'
+    '-AdditionalPakOptions="-CoreLimit=2"' '-AdditionalIoStoreOptions="-CoreLimit=2 -MaxConcurrentSourceReads=2"' -nodebuginfo -NoAnalytics -NoEditorTelemetry -NoCrashReports `
+    '-UbtArgs="-MaxParallelActions=2 -NoUBA"' `
+    '-AdditionalCookerOptions="-CoreLimit=3 -NumShaderCompileWorkers=2 -NoSplash -Unattended -NoSound -NoAnalytics -NoEditorTelemetry -NoCrashReports -ini:EditorSettings:[/Script/UnrealEd.CrashReportsPrivacySettings]:bSendUnattendedBugReports=False,[/Script/UnrealEd.AnalyticsPrivacySettings]:bSendUsageData=False -ini:EditorPerProjectUserSettings:[/Script/ModelContextProtocol.ModelContextProtocolSettings]:bAutoStartServer=False"'
 if ($LASTEXITCODE) { throw 'Cook, stage or archive failed' }
 $Windows = Join-Path $Archive 'Windows'
 ```
@@ -56,7 +56,7 @@ $PakTool = Join-Path $UE 'Binaries/Win64/UnrealPak.exe'
 $Stem = Join-Path $Windows 'Medznik/Content/Paks/Medznik-Windows'
 foreach ($Kind in 'pak','utoc') {
     $Folder = Join-Path $Out $Kind
-    & $PakTool "$Stem.$Kind" -Extract $Folder -CoreLimit=4 `
+    & $PakTool "$Stem.$Kind" -Extract $Folder -CoreLimit=2 `
         -MaxConcurrentSourceReads=2 -Unattended -NoTrace -NoAnalytics -NoCrashReports
     if ($LASTEXITCODE) { throw "Expansion failed for $Kind" }
 }

@@ -1,8 +1,8 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$OutDirectory,
-    [ValidateSet('Footing','Plot','Traverse','Suspension','Listening','Expedition','Walk')]
-    [string[]]$Case = @('Footing','Plot','Traverse','Suspension','Listening','Expedition','Walk'),
+    [ValidateSet('Footing','Plot','Traverse','Suspension','Listening','Expedition','Walk','BookChecks')]
+    [string[]]$Case = @('Footing','Plot','Traverse','Suspension','Listening','Expedition','Walk','BookChecks'),
     [switch]$Contacts
 )
 
@@ -31,10 +31,15 @@ try {
     foreach ($Target in $Case) {
         Write-Output "Running $Target"
         $Executable = Join-Path $Output "$Target.exe"
-        & cl.exe @Flags (Join-Path $PSScriptRoot "$Target.cpp") "/FoCheck$Target.obj" "/Fe$Executable" @Objects
+        $Extra = @()
+        if ($Target -eq 'BookChecks') {
+            $Extra = @("/I$Root/Source/Medznik",'user32.lib')
+        }
+        & cl.exe @Flags (Join-Path $PSScriptRoot "$Target.cpp") "/FoCheck$Target.obj" "/Fe$Executable" @Objects @Extra
         if ($LASTEXITCODE -or -not (Test-Path -LiteralPath $Executable)) { throw "Cannot link $Target." }
         $Parameters = @($Maps)
         if ($Contacts -and $Target -eq 'Footing') { $Parameters += '--contacts' }
+        if ($Target -eq 'BookChecks') { $Parameters += (Join-Path $Output 'Profiles') }
         & $Executable @Parameters
         if ($LASTEXITCODE) { throw "$Target failed." }
     }

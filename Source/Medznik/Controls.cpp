@@ -27,8 +27,12 @@ float FFieldwork::DegreesPerUnit() const
 
 void FFieldwork::Press(basin::Act Action)
 {
+    if (BookBlocked() || bQuit) return;
     const auto Before=Game.page;
+    const bool Barrier=basin::book::boundary(Before,Game.pick,Action);
+    if (Barrier && !SaveBook(false,true)) return;
     Game.press(Action);
+    if (Barrier) SaveBook(false,true);
     if (Game.page!=Before)
     {
         Targets.Reset();
@@ -153,6 +157,12 @@ bool FFieldwork::Key(const FInputKeyEventArgs& Event)
 {
     if (Exercise && !bScriptEvent) return true;
     const auto& K=Event.Key;
+    if (bQuit) return true;
+    if (BookBlocked())
+    {
+        if (Event.Event==IE_Pressed) BookKey(K);
+        return true;
+    }
     const float A=Event.AmountDepressed;
     if (Event.Event==IE_Axis)
     {
@@ -217,9 +227,10 @@ void FFieldwork::EnterFolio(int32 Index,basin::Act Action)
 void FFieldwork::Cursor()
 {
     if (bOffscreen) return;
-    if (bMenu==Game.live())
+    const bool Live=Game.live() && !BookBlocked();
+    if (bMenu==Live)
     {
-        bMenu=!Game.live();
+        bMenu=!Live;
         Release();
         Controller.SetShowMouseCursor(bMenu);
         if (bMenu)
@@ -240,7 +251,7 @@ void FFieldwork::Cursor()
     if ((Pointer-Next).SizeSquared()<2) return;
     bControllerHints=false;
     const auto Diff=Next-Pointer;
-    if (Game.page==basin::Page::Map && Held.Contains(EKeys::LeftMouseButton)
+    if (!BookBlocked() && Game.page==basin::Page::Map && Held.Contains(EKeys::LeftMouseButton)
         && PaperGrab.X>=0 && (PaperGrab-Next).SizeSquared()>=25. && Game.mapZoom>1.)
     {
         const double Scale=FMath::Max(.2,double(PaperScale));
@@ -248,11 +259,12 @@ void FFieldwork::Cursor()
     }
     Pointer=Next;
     auto* Hit=UnderPointer();
-    if (Hit && Hit->Index>=0 && Game.page!=basin::Page::Book) Game.hover(Hit->Index);
+    if (!BookBlocked() && Hit && Hit->Index>=0 && Game.page!=basin::Page::Book) Game.hover(Hit->Index);
 }
 
 void FFieldwork::Update(float Delta)
 {
+    if (BookBlocked() || bQuit) return;
     basin::Control Axis;
     auto HeldAxis=[&](const FKey& A,const FKey& B){ return double(Held.Contains(A))-double(Held.Contains(B)); };
     Axis.forward=HeldAxis(EKeys::W,EKeys::S)+LeftStick.Y;

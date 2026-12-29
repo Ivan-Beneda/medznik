@@ -1,5 +1,13 @@
 # Overenie vydania / Release verification
 
+**Windows x64 · 1.0.1** · [Ochrana pozície a aktuálne výsledky](Saves.md) / [Saving and current build checks](Saves.md)
+
+[Príprava grafických stavov a ukončenie](Pipeline.md) / [Graphics and shutdown observations](Pipeline.md)
+
+Nižšie je pôvodný protokol vydania 1.0.0 vrátane starších zistení z editora. Príkazy na skúšanie trás platia aj pre 1.0.1. Aktuálny príkaz `Tests/Native.ps1` spúšťa navyše skúšku `BookChecks` s vlastnými dočasnými pozíciami.
+
+The observations below belong to **1.0.0**. Its replay commands also work with the current release. The current native suite adds a separate `BookChecks` executable, which creates fresh local test profiles next to the executable.
+
 *Windows x64 · 1.0.0 · 29 December 2026*
 
 ## Čo presne sa skúšalo

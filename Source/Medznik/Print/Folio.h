@@ -66,6 +66,8 @@ class FPressroom
     FString Controls(const FString& Copy) const;
     void Footer(float X,float Y,float Span,const FString& Title);
     void Notice();
+    void StorageWarning();
+    void Writing();
     void Title();
     void Trail();
     void Reticle();

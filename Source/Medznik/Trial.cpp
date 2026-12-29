@@ -222,6 +222,10 @@ void FFieldwork::TrialStep()
         if (--ResultDelay<=0) FPlatformMisc::RequestExit(false);
         return;
     }
+    // The test camera can hold the world still between updates. Keep the
+    // acknowledgement current while waiting for a still or Reader command.
+    if (WritingSince && !BookBlocked() && (Settle>0 || TrialName==basin::Trial::Reader))
+        SaveBook();
     if (Frames<125) return;
     if (Frames>(TrialName==basin::Trial::Reader?144000u:24000u) || !bReady || bProofError) { TrialEnd(false,TEXT("initialisation or save")); return; }
     if (LeadIn>0) { --LeadIn; return; }

@@ -8,7 +8,7 @@ import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
 AUDIT=runpy.run_path(str(ROOT/'Tests/ReleaseCheck.py'))['audit']
-ZIP='Medznik-1.0.0-Windows-x64.zip'
+ZIP='Medznik-1.0.1-Windows-x64.zip'
 APP='Medznik-Win64-Shipping.exe'
 
 
