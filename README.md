@@ -13,7 +13,7 @@
 3. Na stanovisku A stlač **E** a postav statív. V ďalekohľade priblíž oranžový terč. Zameraj jeho stred a zapíš smer.
 4. Odmeraj ten istý terč aj z iného stanoviska. V mape **M** sa smery pretnú. Klávesom **F** porovnaj plány. V zápisníku **J** nájdeš ďalší krok.
 
-[Ovládanie a nastavenia](Docs/Play.txt) · [Vývoj a zdroje](Docs/FieldNotes.md) · [Overenie vydania](Docs/Tests.md)
+[Ovládanie a nastavenia](Docs/Play.txt) · [Vývoj a zdroje](Docs/FieldNotes.md) · [Overenie vydania](Docs/Tests.md) · [Čas ukladania](Docs/Checkpoint.md)
 
 | Zámer v optike | Priesečník v mape |
 | --- | --- |
@@ -49,6 +49,7 @@ The Windows game runs locally. The repository includes prepared assets, original
 | [Build](Docs/Build.md) | Windows toolchain, prepared assets, optional Blender and print workshop |
 | [Release tests](Docs/Tests.md) | Replays from the extracted game, input coverage, recovery and capture |
 | [Frame pacing](Docs/Timing.md) | Two matched 30 fps runs and their limitations |
+| [Timing a checkpoint](Docs/Checkpoint.md) | Six additional runs, an instrumented copy and a long interval with no file write |
 | [Design sources](Docs/FieldNotes.md) | Topography, instrument, light, animation, controls and sound |
 
 **Release checksum** · `Medznik-1.0.0-Windows-x64.zip` · 457,850,304 bytes
